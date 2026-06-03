@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CRUD Mototaxis | Oficina de Transporte - Sololá</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js" defer></script>
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <span class="logo-icon">🏍️</span>
+                <div>
+                    <h1>Oficina Departamental de Transporte</h1>
+                    <p>Sololá, Guatemala | Sistema CRUD de Mototaxis</p>
+                </div>
+            </div>
+            <div class="stats-badge">
+                <span id="totalCount">0</span> mototaxis registrados
+            </div>
+        </header>
+
+        <main>
+            <section class="form-section">
+                <div class="section-header">
+                    <h2 id="formTitle">📝 Registrar nuevo mototaxi</h2>
+                    <span class="required-badge">Campos obligatorios</span>
+                </div>
+                
+                <form id="mototaxiForm">
+                    <input type="hidden" id="editId" value="">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>👤 Nombre completo del propietario</label>
+                            <input type="text" id="nombrePropietario" required 
+                                   placeholder="Nombre y Apellido">
+                            <small>Nombres y apellidos completos</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>🆔 DPI (Código Único de Identificación)</label>
+                            <input type="text" id="dpi" maxlength="13" required 
+                                   placeholder="1234567890123">
+                            <small>13 dígitos sin guiones</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🏠 Domicilio completo</label>
+                        <input type="text" id="domicilio" required 
+                               placeholder="Municipio, Zona, Calle">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>🏍️ Modelo del mototaxi</label>
+                            <select id="modelo" required>
+                                <option value="">Seleccionar modelo</option>
+                                <option value="Bajaj Boxer 150">Bajaj Boxer 150</option>
+                                <option value="Honda Biz 125">Honda Biz 125</option>
+                                <option value="Yamaha Crypton 110">Yamaha Crypton 110</option>
+                                <option value="Italika FT125">Italika FT125</option>
+                                <option value="AKT NKD 125">AKT NKD 125</option>
+                                <option value="Suzuki AX100">Suzuki AX100</option>
+                                <option value="KTM Duke 125">KTM Duke 125</option>
+                                <option value="Vento Rebel 150">Vento Rebel 150</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>🎨 Color</label>
+                            <select id="color" required>
+                                <option value="">Seleccionar color</option>
+                                <option value="Rojo">Rojo</option>
+                                <option value="Negro">Negro</option>
+                                <option value="Azul">Azul</option>
+                                <option value="Blanco">Blanco</option>
+                                <option value="Gris">Gris</option>
+                                <option value="Verde">Verde</option>
+                                <option value="Amarillo">Amarillo</option>
+                                <option value="Naranja">Naranja</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🛡️ Póliza de seguro de vida</label>
+                        <input type="text" id="seguroVida" required 
+                               placeholder="SEG-2024-12345, POL-IGS-789">
+                    </div>
+
+                    <div class="form-group">
+                        <label>📍 Municipio de circulación</label>
+                        <select id="municipio" required>
+                            <option value="">Seleccionar municipio</option>
+                            <option value="SOL-001">Sololá (cabecera departamental)</option>
+                            <option value="SOL-002">San José Chacayá</option>
+                            <option value="SOL-003">Santa María Visitación</option>
+                            <option value="SOL-004">Santa Lucía Utatlán</option>
+                            <option value="SOL-005">Nahualá</option>
+                            <option value="SOL-006">Santa Catarina Ixtahuacán</option>
+                            <option value="SOL-007">San Antonio Palopó</option>
+                            <option value="SOL-008">San Lucas Tolimán</option>
+                            <option value="SOL-009">Santa Cruz La Laguna</option>
+                            <option value="SOL-010">San Jorge La Laguna</option>
+                            <option value="SOL-011">San Pedro La Laguna</option>
+                            <option value="SOL-012">San Juan La Laguna</option>
+                            <option value="SOL-013">San Pablo La Laguna</option>
+                            <option value="SOL-014">San Marcos La Laguna</option>
+                            <option value="SOL-015">Concepción</option>
+                            <option value="SOL-016">Panajachel</option>
+                            <option value="SOL-017">Santa Clara La Laguna</option>
+                            <option value="SOL-018">San Andrés Semetabaj</option>
+                            <option value="SOL-019">Cerro de Oro</option>
+                        </select>
+                        <small>Según Acuerdo Gubernativo 111-95, clasificación M (motocicletas)</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <span>💾 Guardar mototaxi</span>
+                        </button>
+                        <button type="button" id="cancelEditBtn" class="btn-secondary hidden">
+                            <span>❌ Cancelar edición</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- LISTA DE MOTOTAXIS CON CRUD -->
+            <section class="list-section">
+                <div class="section-header">
+                    <h2>📋 Mototaxis registrados en Sololá</h2>
+                    <button id="refreshBtn" class="icon-btn" title="Actualizar">🔄</button>
+                </div>
+                
+                <div class="filter-bar">
+                    <input type="text" id="searchInput" placeholder="🔍 Buscar por propietario, matrícula o municipio...">
+                </div>
+                
+                <div id="mototaxiList" class="cards-container">
+                    <div class="loading-skeleton">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div id="toast" class="toast hidden">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message">Mensaje</span>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN PARA ELIMINAR -->
+    <div id="deleteModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div style="text-align: center;">
+                <span style="font-size: 4rem;">⚠️</span>
+                <h3 style="margin: 1rem 0;">¿Eliminar este registro?</h3>
+                <p id="deleteInfo">Esta acción no se puede deshacer.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+                    <button id="confirmDeleteBtn" class="btn-danger">🗑️ Sí, eliminar</button>
+                    <button id="cancelDeleteBtn" class="btn-secondary">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE DETALLES -->
+    <div id="detailsModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-close details-close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+</body>
+</html>
